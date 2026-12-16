@@ -3,70 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aedan Johnson</title>
+  <title>Aedan Johnson | Cybersecurity &amp; Networking Student</title>
   <meta name="description" content="Aedan Johnson's profile: cybersecurity and networking student, car and PC guy, metal music fan.">
+  <meta name="theme-color" content="#0a0c0b">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0c0b'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%2300ff41' text-anchor='middle'%3EAJ%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ==========================================================================
-     BOOT SCREEN
-     Fake startup screen, shown once per browser session. Logic in boot.js.
-     Click, press a key, or wait it out.
-     ========================================================================== -->
-<div id="boot-screen">
-  <div class="boot-inner">
-    <div class="boot-logo">Windows<span>98</span></div>
-    <div class="boot-sub">Aedan Johnson</div>
-    <div class="boot-progress-track">
-      <span class="boot-progress-fill"></span>
-    </div>
-    <p class="boot-hint">Starting up&hellip; (click to skip)</p>
-  </div>
-</div>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <!-- ==========================================================================
      SITE HEADER
      ========================================================================== -->
 <header class="site-header">
-  <div class="site-header-inner">
-    <div class="site-brand">
-      <div class="brand-badge" aria-hidden="true">AJ</div>
-      <div>
-        <p class="brand-name">aedanjohnson</p>
-        <p class="brand-tagline">a space for networking, security, and cars</p>
-      </div>
-    </div>
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Aedan Johnson, back to top">
+      <span class="brand-badge" aria-hidden="true">AJ</span>
+      <span class="brand-name">aedanjohnson</span>
+    </a>
     <nav class="site-nav" aria-label="Page sections">
       <a href="#about">About</a>
-      <a href="#interests">Interests</a>
-      <a href="#garage">Garage</a>
+      <a href="#awards">Awards</a>
+      <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
+      <a href="#interests">Interests</a>
+      <a href="#garage">Garage</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button class="term-toggle" type="button" aria-controls="terminal" aria-expanded="false">
+      <span aria-hidden="true">&gt;_</span> Terminal
+    </button>
   </div>
 </header>
 
-<div class="page-frame">
+<!-- ==========================================================================
+     HERO
+     Code rain lives on the canvas (matrix.js). It only runs in this block,
+     fades out as you scroll, and stays off for prefers-reduced-motion.
+     ========================================================================== -->
+<section class="hero" id="top" aria-labelledby="hero-name">
+  <canvas class="rain" id="rain" aria-hidden="true"></canvas>
+  <div class="container hero-inner">
+    <p class="prompt"><span class="prompt-user">aedan@mcti</span>:<span class="prompt-path">~</span>$ whoami</p>
+    <h1 id="hero-name">Aedan Johnson</h1>
+    <p class="tagline">
+      <span class="sr-only">Cybersecurity &amp; Networking Student</span>
+      <span class="typed" id="typed" aria-hidden="true" data-text="Cybersecurity &amp; Networking Student">Cybersecurity &amp; Networking Student</span><span class="caret" aria-hidden="true"></span>
+    </p>
+    <p class="hero-meta">Computer Networking &amp; Security @ MCTI &middot; Brodheadsville, PA</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      <a class="btn" href="https://github.com/Aedan-Johnson" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/aedan-johnson-6a194a334/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <p class="hero-hint">Tip: press <kbd>`</kbd> or open the Terminal to look around by command.</p>
+  </div>
+</section>
 
-  <div class="profile-layout">
+<main id="main">
 
-    <!-- ===== SIDEBAR ===== -->
-    <aside class="col-side">
-
-      <section class="module">
-        <h2 class="module-header">Aedan Johnson</h2>
-        <div class="module-body profile-card">
-          <img src="images/profile.jpg" alt="Portrait photo of Aedan Johnson" width="800" height="700">
-          <p class="name">Aedan</p>
-          <p class="role">Cybersecurity &amp; Networking @ MCTI</p>
+  <!-- ABOUT -->
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="container">
+      <h2 class="section-title" id="about-title">About Me</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <!-- To add a portrait: drop images/profile.jpg in and uncomment this.
+          <img class="portrait" src="images/profile.jpg" alt="Portrait photo of Aedan Johnson" width="800" height="700">
+          -->
+          <p>
+            I’m someone who’s always been interested in technology, especially computers, networking, and learning how things work behind the scenes. I’m currently studying computer networking and gaining hands-on experience through internships and personal projects
+            that have helped me build my technical skills and figure out what I want to do in the future. I enjoy working on computers, building and upgrading PCs, experimenting with homelab setups, and finding ways to make technology more useful in everyday life.
+            Outside of school and work, I’m into cars, gaming, music, and collecting or reselling tech. I’m always looking for ways to improve my skills, take on new challenges, and build a future where I can turn my interests in technology into a career.
+          </p>
         </div>
-      </section>
-
-      <section class="module module--tan">
-        <h2 class="module-header">The Basics</h2>
-        <div class="module-body">
+        <aside class="panel" aria-label="The basics">
+          <h3 class="panel-title">The Basics</h3>
           <dl class="kv">
             <dt>Location</dt>
             <dd>Brodheadsville, PA</dd>
@@ -77,332 +92,380 @@
             <dt>Competes in</dt>
             <dd>CyberPatriot, SkillsUSA</dd>
           </dl>
-        </div>
-      </section>
-
-      <section class="module">
-        <h2 class="module-header">Elsewhere</h2>
-        <div class="module-body">
-          <ul class="stack">
+          <h3 class="panel-title">Elsewhere</h3>
+          <ul class="link-list">
             <li><a href="https://github.com/Aedan-Johnson">GitHub: Aedan-Johnson</a></li>
-            <!-- Paste your real LinkedIn URL over the placeholder below -->
             <li><a href="https://www.linkedin.com/in/aedan-johnson-6a194a334/">LinkedIn</a></li>
             <li><a href="mailto:aedan.johnson@outlook.com">aedan.johnson@outlook.com</a></li>
           </ul>
-        </div>
-      </section>
+        </aside>
+      </div>
+    </div>
+  </section>
 
-      <section class="module module--tan">
-        <h2 class="module-header">On This Page</h2>
-        <div class="module-body">
-          <ul class="stack">
-            <li><a href="#about">About Me</a></li>
-            <li><a href="#interests">Interests</a></li>
-            <li><a href="#garage">The Garage</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#skills">Certs &amp; Skills</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-      </section>
-
-    </aside>
-
-    <!-- ===== MAIN COLUMN ===== -->
-    <main class="col-main">
-
-      <!-- ABOUT -->
-      <section class="module" id="about">
-        <h2 class="module-header">About Me</h2>
-        <div class="module-body">
-          <p>
-            I’m someone who’s always been interested in technology, especially computers, networking, and learning how things work behind the scenes. I’m currently studying computer networking and gaining hands-on experience through internships and personal projects 
-            that have helped me build my technical skills and figure out what I want to do in the future. I enjoy working on computers, building and upgrading PCs, experimenting with homelab setups, and finding ways to make technology more useful in everyday life. 
-            Outside of school and work, I’m into cars, gaming, music, and collecting or reselling tech. I’m always looking for ways to improve my skills, take on new challenges, and build a future where I can turn my interests in technology into a career.
-          </p>
-        </div>
-      </section>
-
-      <!-- INTERESTS -->
-      <section class="module" id="interests">
-        <h2 class="module-header">Interests</h2>
-        <div class="module-body">
-
-          <h3 class="sub-label">General</h3>
-          <p>
-            Networking, cybersecurity, homelabs, PC building, gaming, cars, Formula 1,
-            and playing guitar.
-          </p>
-
-          <h3 class="sub-label">Music</h3>
-          <p>Metal, mostly: Korn, Bullet For My Valentine, Sevendust, Opeth, Linkin Park.</p>
-          <div class="tile-grid tile-grid--square">
-            <figure class="tile">
-              <img src="images/korn.jpg" alt="Korn album art" width="300" height="300" loading="lazy">
-              <figcaption>Korn</figcaption>
-            </figure>
-            <figure class="tile">
-              <img src="images/bullet-for-my-valentine.jpg" alt="Bullet For My Valentine album art" width="300" height="300" loading="lazy">
-              <figcaption>Bullet For My Valentine</figcaption>
-            </figure>
-            <figure class="tile">
-              <img src="images/sevendust.jpg" alt="Sevendust album art" width="300" height="300" loading="lazy">
-              <figcaption>Sevendust</figcaption>
-            </figure>
-            <figure class="tile">
-              <img src="images/opeth.jpg" alt="Opeth album art" width="300" height="300" loading="lazy">
-              <figcaption>Opeth</figcaption>
-            </figure>
-            <figure class="tile">
-              <img src="images/linkin-park.jpg" alt="Linkin Park album art" width="300" height="300" loading="lazy">
-              <figcaption>Linkin Park</figcaption>
-            </figure>
+  <!-- AWARDS -->
+  <section class="section section--alt" id="awards" aria-labelledby="awards-title">
+    <div class="container">
+      <h2 class="section-title" id="awards-title">Awards</h2>
+      <div class="awards">
+        <article class="award award--featured">
+          <img src="images/cyberpatriot-18.png" alt="CyberPatriot XVIII, National Youth Cyber Defense Competition graphic" width="1123" height="744" loading="lazy">
+          <div class="award-body">
+            <p class="award-rank">2nd</p>
+            <h3>CyberPatriot XVIII</h3>
+            <p>Second place, gold tier, Pennsylvania state round</p>
           </div>
+        </article>
+        <article class="award">
+          <p class="award-rank">2nd</p>
+          <h3>SkillsUSA</h3>
+          <p>Second place, IT Servicing, districts</p>
+        </article>
+        <article class="award">
+          <p class="award-rank">Q1 &amp; Q4</p>
+          <h3>MCTI</h3>
+          <p>Student of the Quarter, Q1 and Q4, 2024 to 2025</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-          <h3 class="sub-label">Movies</h3>
-          <p>Fast &amp; Furious (1 through 3), The Social Network, Ford v Ferrari, The Breakfast Club.</p>
-          <div class="tile-grid tile-grid--poster">
-            <figure class="tile">
-              <img src="images/fast-and-furious.jpg" alt="Fast and Furious poster" width="300" height="445" loading="lazy">
-              <figcaption>Fast &amp; Furious </figcaption>
-            </figure>
-            <figure class="tile">
-              <img src="images/fast-and-furious2.jpg" alt="2 Fast 2 Furious" width="300" height="445" loading="lazy">
-              <figcaption> 2 Fast 2 Furious </figcaption>
-            </figure>
-            <figure class="tile">
-              <img src="images/fast-and-furious3.jpg" alt="Fast and Furious Tokyo Drift" width="300" height="445" loading="lazy">
-              <figcaption>Fast &amp; Furious Tokyo Drift</figcaption>
-            </figure>
-            <figure class="tile">
-              <img src="images/the-social-network.jpg" alt="The Social Network poster" width="300" height="445" loading="lazy">
-              <figcaption>The Social Network</figcaption>
-            </figure>
-            <figure class="tile">
-              <img src="images/ford-v-ferrari.jpg" alt="Ford v Ferrari poster" width="300" height="445" loading="lazy">
-              <figcaption>Ford v Ferrari</figcaption>
-            </figure>
-            <figure class="tile">
-              <img src="images/the-breakfast-club.jpg" alt="The Breakfast Club poster" width="300" height="445" loading="lazy">
-              <figcaption>The Breakfast Club</figcaption>
-            </figure>
-          </div>
+  <!-- PROJECTS -->
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <div class="container">
+      <h2 class="section-title" id="projects-title">Projects</h2>
+      <div class="projects">
+        <article class="project">
+          <h3>PC Building Specialist AI</h3>
+          <p>Built a transformer from scratch in Python and PyTorch that plans PC builds, plus a checker that verifies every part list before you see it.</p>
+          <ul class="tags" aria-label="Built with"><li>Python</li><li>PyTorch</li><li>AI</li></ul>
+          <a class="project-link" href="https://github.com/Aedan-Johnson/PC-Building-AI">View on GitHub</a>
+        </article>
+        <article class="project">
+          <h3>CyberPatriot Windows Hardening Script</h3>
+          <p>Wrote a menu driven PowerShell tool that checks and fixes Windows security settings by CyberPatriot scoring category and CIS Windows 11 rules.</p>
+          <ul class="tags" aria-label="Built with"><li>PowerShell</li><li>Windows</li><li>Hardening</li></ul>
+          <a class="project-link" href="https://github.com/Aedan-Johnson/CyberPatriot-Toolkit">View on GitHub</a>
+        </article>
+        <article class="project">
+          <h3>AI Hallucination Detection</h3>
+          <p>Prototyped a local system that detects AI hallucinations with machine learning during my Achyuraa internship, alongside an email spam classifier.</p>
+          <ul class="tags" aria-label="Built with"><li>Python</li><li>pandas</li><li>scikit-learn</li></ul>
+          <a class="project-link" href="https://github.com/Aedan-Johnson/Internship_Portfolio">View on GitHub</a>
+        </article>
+        <article class="project">
+          <h3>This Site</h3>
+          <p>Hand built this portfolio in plain HTML, CSS and JavaScript, with no framework and no build step.</p>
+          <ul class="tags" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <a class="project-link" href="https://github.com/Aedan-Johnson/Aedan-Johnson.github.io">View on GitHub</a>
+        </article>
+      </div>
+    </div>
+  </section>
 
-          <h3 class="sub-label">Games</h3>
-          <div class="tile-grid tile-grid--poster">
-            <figure class="tile">
-              <img src="images/forza-horizon.jpg" alt="Forza Horizon cover art" width="300" height="445" loading="lazy">
-              <figcaption>Forza Horizon</figcaption>
-            </figure>
-            <figure class="tile">
-              <img src="images/watch-dogs.jpg" alt="Watch Dogs cover art" width="300" height="445" loading="lazy">
-              <figcaption>Watch Dogs</figcaption>
-            </figure>
-            <figure class="tile">
-              <img src="images/helldivers-2.jpg" alt="Helldivers 2 cover art" width="300" height="445" loading="lazy">
-              <figcaption>Helldivers 2</figcaption>
-            </figure>
-            <figure class="tile">
-              <img src="images/need-for-speed.jpg" alt="Need for Speed cover art" width="300" height="445" loading="lazy">
-              <figcaption>Need for Speed</figcaption>
-            </figure>
-          </div>
+  <!-- EXPERIENCE -->
+  <section class="section section--alt" id="experience" aria-labelledby="experience-title">
+    <div class="container">
+      <h2 class="section-title" id="experience-title">Experience</h2>
 
-          <h3 class="sub-label">Heroes</h3>
+      <h3 class="sub-label">Currently Working</h3>
+      <div class="timeline">
+        <article class="job">
+          <h4 class="job-title">Product Flow Specialist</h4>
+          <p class="job-meta">Best Buy &middot; Bethlehem, PA &middot; September 2025 to present</p>
           <ul>
-            <li><strong>Paul Walker</strong>, my hero and for the Fast &amp; Furious franchise and for my love in cars</li>
-            <li><strong>Steve Jobs</strong>, for what he did with Apple and tech in general</li>
+            <li>Receive, organize, and stage inventory for the sales floor and online orders</li>
+            <li>Pick, pack, and ship customer orders accurately under daily volume targets</li>
+            <li>Maintain warehouse organization and inventory accuracy in internal systems</li>
           </ul>
+        </article>
+        <article class="job">
+          <h4 class="job-title">Dishwasher and Kitchen Support</h4>
+          <p class="job-meta">Woodstone Country Club &middot; Danielsville, PA &middot; April 2026 to present</p>
+          <ul>
+            <li>Run industrial dishwashing equipment through high volume service</li>
+            <li>Keep kitchen equipment, dishes, and work areas clean and compliant with health and safety standards</li>
+            <li>Flexible scheduling around school and my other job</li>
+          </ul>
+        </article>
+      </div>
 
+      <h3 class="sub-label">Technical Experience</h3>
+      <div class="timeline">
+        <article class="job">
+          <h4 class="job-title">AI Chatbot Development Intern</h4>
+          <p class="job-meta">Achyuraa &middot; Remote &middot; July 2026 to August 2026</p>
+          <ul>
+            <li>Wrote website and chatbot content, turning internal service descriptions into copy a customer could actually read</li>
+            <li>Organized the chatbot knowledge base into a structured FAQ system</li>
+            <li>Built a WordPress guide covering content deployment, Beaver Builder, and SEO requirements</li>
+          </ul>
+        </article>
+        <article class="job">
+          <h4 class="job-title">Artificial Intelligence Engineer Intern</h4>
+          <p class="job-meta">Achyuraa &middot; Remote &middot; July 2025 to August 2025</p>
+          <ul>
+            <li>Prototyped a local system that detects AI hallucinations using machine learning techniques</li>
+            <li>Cleaned, structured, and prepared raw datasets for model experimentation</li>
+            <li>Tested and benchmarked multiple models for accuracy</li>
+          </ul>
+          <p class="job-meta">Code and writeups: <a href="https://github.com/Aedan-Johnson">github.com/Aedan-Johnson</a></p>
+        </article>
+      </div>
+
+      <h3 class="sub-label">Earlier</h3>
+      <div class="timeline">
+        <article class="job">
+          <h4 class="job-title">Student Summer Maintenance Technician</h4>
+          <p class="job-meta">Pleasant Valley School District &middot; Brodheadsville, PA &middot; Summers 2023 and 2024</p>
+        </article>
+        <article class="job">
+          <h4 class="job-title">Patrol Leader</h4>
+          <p class="job-meta">Boy Scouts of America &middot; Northampton, PA &middot; May 2017 to June 2022</p>
+          <ul>
+            <li>Led and mentored younger scouts through meetings and activities</li>
+            <li>Coordinated Eagle Scout service projects</li>
+            <li>Earned the rank of Life Scout</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 class="sub-label">Education</h3>
+      <div class="edu">
+        <div class="edu-item">
+          <h4>Monroe Career &amp; Technical Institute</h4>
+          <p class="job-meta">Bartonsville, PA &middot; Computer Networking &amp; Security &middot; August 2024 to present</p>
         </div>
-      </section>
-
-      <!-- GARAGE -->
-      <section class="module" id="garage">
-        <h2 class="module-header">The Garage</h2>
-        <div class="module-body">
-          <p>
-            Between the homelab and actual cars, "the garage" covers a lot of
-            ground. Here's the build I spend the most time tinkering with.
-          </p>
-          <div class="garage-layout">
-            <img class="garage-photo" src="images/pc-build.jpg" alt="Aedan's PC build" width="640" height="480" loading="lazy">
-            <table class="spec-table">
-              <caption>PC build specs</caption>
-              <tbody>
-                <tr><th scope="row">CPU</th><td><em>AMD Ryzen 5 5600G</em></td></tr>
-                <tr><th scope="row">GPU</th><td><em>Radeon RX 7600XT</em></td></tr>
-                <tr><th scope="row">RAM</th><td><em>32GB DDR4 Crucial Ballistix</em></td></tr>
-                <tr><th scope="row">Storage</th><td><em>2TB NVME</em></td></tr>
-                <tr><th scope="row">Case</th><td><em>Lian Li O11 Vision Compact</em></td></tr>
-                <tr><th scope="row">Motherboard</th><td><em>ASUS TUF GAMING B550M Plus Wifi</em></td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h3 class="sub-label">Also In Here</h3>
-          <div class="tile-grid tile-grid--mixed">
-            <figure class="tile tile--tall">
-              <img src="images/guitar.jpg" alt="Aedan's guitar" width="480" height="720" loading="lazy">
-              <figcaption>Guitar</figcaption>
-            </figure>
-            <figure class="tile">
-              <img src="images/f1.jpg" alt="Formula 1" width="640" height="427" loading="lazy">
-              <figcaption>Formula 1</figcaption>
-            </figure>
-            <figure class="tile tile--wide">
-              <img src="images/car.jpg" alt="Aedan's Honda Civic" width="1200" height="675" loading="lazy">
-              <figcaption>The Car</figcaption>
-            </figure>
-          </div>
+        <div class="edu-item">
+          <h4>Pleasant Valley High School</h4>
+          <p class="job-meta">Brodheadsville, PA &middot; General Academics &middot; August 2023 to present</p>
         </div>
-      </section>
+      </div>
+    </div>
+  </section>
 
-      <!-- EXPERIENCE -->
-      <section class="module" id="experience">
-        <h2 class="module-header">Experience</h2>
-        <div class="module-body">
+  <!-- SKILLS -->
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="container">
+      <h2 class="section-title" id="skills-title">Certifications &amp; Skills</h2>
 
-          <h3 class="sub-label">Currently Working</h3>
-          <div class="job">
-            <p class="job-title">Product Flow Specialist</p>
-            <p class="job-meta">Best Buy &nbsp;/&nbsp; Bethlehem, PA &nbsp;/&nbsp; September 2025 to present</p>
-            <ul>
-              <li>Receive, organize, and stage inventory for the sales floor and online orders</li>
-              <li>Pick, pack, and ship customer orders accurately under daily volume targets</li>
-              <li>Maintain warehouse organization and inventory accuracy in internal systems</li>
-            </ul>
-          </div>
-          <div class="job">
-            <p class="job-title">Dishwasher and Kitchen Support</p>
-            <p class="job-meta">Woodstone Country Club &nbsp;/&nbsp; Danielsville, PA &nbsp;/&nbsp; April 2026 to present</p>
-            <ul>
-              <li>Run industrial dishwashing equipment through high volume service</li>
-              <li>Keep kitchen equipment, dishes, and work areas clean and compliant with health and safety standards</li>
-              <li>Flexible scheduling around school and my other job</li>
-            </ul>
-          </div>
+      <h3 class="sub-label">Certifications</h3>
+      <div class="table-wrap">
+        <table class="cert-table">
+          <thead>
+            <tr><th scope="col">Certification</th><th scope="col">Issuer</th><th scope="col">Focus</th></tr>
+          </thead>
+          <tbody>
+            <!-- Replace with the exact name printed on your AWS badge -->
+            <tr><td data-label="Certification">AWS Certification</td><td data-label="Issuer">Amazon Web Services</td><td data-label="Focus">Cloud fundamentals, IAM basics</td></tr>
+            <tr><td data-label="Certification">CCNA: Introduction to Networks</td><td data-label="Issuer">Cisco</td><td data-label="Focus">Addressing, switching, routing</td></tr>
+            <tr><td data-label="Certification">PC Pro</td><td data-label="Issuer">TestOut</td><td data-label="Focus">Hardware and OS troubleshooting</td></tr>
+            <tr><td data-label="Certification">Introduction to Cybersecurity</td><td data-label="Issuer">Cisco</td><td data-label="Focus">Threats, attack surfaces, defense</td></tr>
+            <tr><td data-label="Certification">Networking Basics</td><td data-label="Issuer">Cisco</td><td data-label="Focus">Protocols and network media</td></tr>
+            <tr><td data-label="Certification">Operating Systems Basics</td><td data-label="Issuer">Cisco</td><td data-label="Focus">File systems, processes, permissions</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-          <h3 class="sub-label">Technical Experience</h3>
-          <div class="job">
-            <p class="job-title">AI Chatbot Development Intern</p>
-            <p class="job-meta">Achyuraa &nbsp;/&nbsp; Remote &nbsp;/&nbsp; July 2026 to August 2026</p>
-            <ul>
-              <li>Wrote website and chatbot content, turning internal service descriptions into copy a customer could actually read</li>
-              <li>Organized the chatbot knowledge base into a structured FAQ system</li>
-              <li>Built a WordPress guide covering content deployment, Beaver Builder, and SEO requirements</li>
-            </ul>
-          </div>
-          <div class="job">
-            <p class="job-title">Artificial Intelligence Engineer Intern</p>
-            <p class="job-meta">Achyuraa &nbsp;/&nbsp; Remote &nbsp;/&nbsp; July 2025 to August 2025</p>
-            <ul>
-              <li>Prototyped a local system that detects AI hallucinations using machine learning techniques</li>
-              <li>Cleaned, structured, and prepared raw datasets for model experimentation</li>
-              <li>Tested and benchmarked multiple models for accuracy</li>
-            </ul>
-            <p class="job-meta">Code and writeups: <a href="https://github.com/Aedan-Johnson">github.com/Aedan-Johnson</a></p>
-          </div>
+      <h3 class="sub-label">Tools I Use</h3>
+      <ul class="tools-list">
+        <li>Windows Server, Windows 10/11, Linux (Ubuntu, CLI daily)</li>
+        <li>Cisco IOS, Packet Tracer, Wireshark</li>
+        <li>Python, pandas, scikit-learn</li>
+        <li>Git and GitHub, WordPress, Beaver Builder</li>
+      </ul>
+    </div>
+  </section>
 
-          <h3 class="sub-label">Earlier</h3>
-          <div class="job">
-            <p class="job-title">Student Summer Maintenance Technician</p>
-            <p class="job-meta">Pleasant Valley School District &nbsp;/&nbsp; Brodheadsville, PA &nbsp;/&nbsp; Summers 2023 and 2024</p>
-          </div>
-          <div class="job">
-            <p class="job-title">Patrol Leader</p>
-            <p class="job-meta">Boy Scouts of America &nbsp;/&nbsp; Northampton, PA &nbsp;/&nbsp; May 2017 to June 2022</p>
-            <ul>
-              <li>Led and mentored younger scouts through meetings and activities</li>
-              <li>Coordinated Eagle Scout service projects</li>
-              <li>Earned the rank of Life Scout</li>
-            </ul>
-          </div>
+  <!-- INTERESTS -->
+  <section class="section section--alt" id="interests" aria-labelledby="interests-title">
+    <div class="container">
+      <h2 class="section-title" id="interests-title">Interests</h2>
 
-          <h3 class="sub-label">Education</h3>
-          <p>
-            <strong>Monroe Career &amp; Technical Institute</strong> &mdash; Bartonsville, PA,
-            Computer Networking &amp; Security, August 2024 to present<br>
-            <strong>Pleasant Valley High School</strong> &mdash; Brodheadsville, PA,
-            General Academics, August 2023 to present
-          </p>
-        </div>
-      </section>
+      <h3 class="sub-label">General</h3>
+      <p>
+        Networking, cybersecurity, homelabs, PC building, gaming, cars, Formula 1,
+        and playing guitar.
+      </p>
 
-      <!-- SKILLS -->
-      <section class="module" id="skills">
-        <h2 class="module-header">Certifications &amp; Skills</h2>
-        <div class="module-body">
+      <h3 class="sub-label">Music</h3>
+      <p>Metal, mostly: Korn, Bullet For My Valentine, Sevendust, Opeth, Linkin Park.</p>
+      <div class="tile-grid tile-grid--square">
+        <figure class="tile">
+          <img src="images/korn.jpg" alt="Korn album art" width="640" height="640" loading="lazy">
+          <figcaption>Korn</figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="images/bullet-for-my-valentine.jpg" alt="Bullet For My Valentine album art" width="640" height="640" loading="lazy">
+          <figcaption>Bullet For My Valentine</figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="images/sevendust.jpg" alt="Sevendust album art" width="500" height="500" loading="lazy">
+          <figcaption>Sevendust</figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="images/opeth.jpg" alt="Opeth album art" width="500" height="500" loading="lazy">
+          <figcaption>Opeth</figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="images/linkin-park.jpg" alt="Linkin Park album art" width="1200" height="1200" loading="lazy">
+          <figcaption>Linkin Park</figcaption>
+        </figure>
+      </div>
 
-          <h3 class="sub-label">Certifications</h3>
-          <table class="cert-table">
-            <thead>
-              <tr><th>Certification</th><th>Issuer</th><th>Focus</th></tr>
-            </thead>
+      <h3 class="sub-label">Movies</h3>
+      <p>Fast &amp; Furious (1 through 3), The Social Network, Ford v Ferrari, The Breakfast Club.</p>
+      <div class="tile-grid tile-grid--poster">
+        <figure class="tile">
+          <img src="images/fast-and-furious.jpg" alt="Fast and Furious poster" width="245" height="360" loading="lazy">
+          <figcaption>Fast &amp; Furious</figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="images/fast-and-furious2.jpg" alt="2 Fast 2 Furious" width="1375" height="2000" loading="lazy">
+          <figcaption>2 Fast 2 Furious</figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="images/fast-and-furious3.jpg" alt="Fast and Furious Tokyo Drift" width="1066" height="1600" loading="lazy">
+          <figcaption>Fast &amp; Furious Tokyo Drift</figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="images/the-social-network.jpg" alt="The Social Network poster" width="550" height="786" loading="lazy">
+          <figcaption>The Social Network</figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="images/ford-v-ferrari.jpg" alt="Ford v Ferrari poster" width="550" height="794" loading="lazy">
+          <figcaption>Ford v Ferrari</figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="images/the-breakfast-club.jpg" alt="The Breakfast Club poster" width="798" height="1200" loading="lazy">
+          <figcaption>The Breakfast Club</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="sub-label">Games</h3>
+      <div class="tile-grid tile-grid--poster">
+        <figure class="tile">
+          <img src="images/forza-horizon.jpg" alt="Forza Horizon cover art" width="675" height="1000" loading="lazy">
+          <figcaption>Forza Horizon</figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="images/watch-dogs.jpg" alt="Watch Dogs cover art" width="236" height="330" loading="lazy">
+          <figcaption>Watch Dogs</figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="images/helldivers-2.jpg" alt="Helldivers 2 cover art" width="365" height="547" loading="lazy">
+          <figcaption>Helldivers 2</figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="images/need-for-speed.jpg" alt="Need for Speed cover art" width="1120" height="1600" loading="lazy">
+          <figcaption>Need for Speed</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="sub-label">Heroes</h3>
+      <ul class="heroes">
+        <li><strong>Paul Walker</strong>, my hero and for the Fast &amp; Furious franchise and for my love in cars</li>
+        <li><strong>Steve Jobs</strong>, for what he did with Apple and tech in general</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- GARAGE -->
+  <section class="section" id="garage" aria-labelledby="garage-title">
+    <div class="container">
+      <h2 class="section-title" id="garage-title">The Garage</h2>
+      <p>
+        Between the homelab and actual cars, "the garage" covers a lot of
+        ground. Here's the build I spend the most time tinkering with.
+      </p>
+      <div class="garage-layout">
+        <img class="garage-photo" src="images/pc-build.jpg" alt="Aedan's PC build" width="900" height="1600" loading="lazy">
+        <div class="table-wrap">
+          <table class="spec-table">
+            <caption>PC build specs</caption>
             <tbody>
-              <!-- Replace with the exact name printed on your AWS badge -->
-              <tr><td>AWS Certification</td><td>Amazon Web Services</td><td>Cloud fundamentals, IAM basics</td></tr>
-              <tr><td>CCNA: Introduction to Networks</td><td>Cisco</td><td>Addressing, switching, routing</td></tr>
-              <tr><td>PC Pro</td><td>TestOut</td><td>Hardware and OS troubleshooting</td></tr>
-              <tr><td>Introduction to Cybersecurity</td><td>Cisco</td><td>Threats, attack surfaces, defense</td></tr>
-              <tr><td>Networking Basics</td><td>Cisco</td><td>Protocols and network media</td></tr>
-              <tr><td>Operating Systems Basics</td><td>Cisco</td><td>File systems, processes, permissions</td></tr>
+              <tr><th scope="row">CPU</th><td>AMD Ryzen 5 5600G</td></tr>
+              <tr><th scope="row">GPU</th><td>Radeon RX 7600XT</td></tr>
+              <tr><th scope="row">RAM</th><td>32GB DDR4 Crucial Ballistix</td></tr>
+              <tr><th scope="row">Storage</th><td>2TB NVME</td></tr>
+              <tr><th scope="row">Case</th><td>Lian Li O11 Vision Compact</td></tr>
+              <tr><th scope="row">Motherboard</th><td>ASUS TUF GAMING B550M Plus Wifi</td></tr>
             </tbody>
           </table>
-
-          <h3 class="sub-label">Awards</h3>
-          <div class="award-row">
-            <img src="images/cyberpatriot-18.png" alt="CyberPatriot XVIII, National Youth Cyber Defense Competition graphic" width="160" height="120" loading="lazy">
-            <ul>
-              <li><strong>CyberPatriot XVIII</strong> &mdash; second place, gold tier, Pennsylvania state round</li>
-              <li><strong>SkillsUSA</strong> &mdash; second place, IT Servicing, districts</li>
-              <li><strong>MCTI</strong> &mdash; Student of the Quarter, Q1 and Q4, 2024 to 2025</li>
-            </ul>
-          </div>
-
-          <h3 class="sub-label">Tools I Use</h3>
-          <ul class="tools-list">
-            <li>Windows Server, Windows 10/11, Linux (Ubuntu, CLI daily)</li>
-            <li>Cisco IOS, Packet Tracer, Wireshark</li>
-            <li>Python, pandas, scikit-learn</li>
-            <li>Git and GitHub, WordPress, Beaver Builder</li>
-          </ul>
         </div>
-      </section>
+      </div>
 
-      <!-- CONTACT -->
-      <section class="module" id="contact">
-        <h2 class="module-header">Contact</h2>
-        <div class="module-body">
-          <p>
-            Best way to reach me is email. If you're hiring, happy to send a
-            resume or walk through anything above.
-          </p>
-          <div class="field-row-stacked">
-            <label>Email</label>
-            <div class="field-border"><a href="mailto:aedan.johnson@outlook.com">aedan.johnson@outlook.com</a></div>
-          </div>
-          <div class="field-row-stacked">
-            <label>LinkedIn</label>
-            <!-- Paste your real LinkedIn URL in both the href and the text -->
-            <div class="field-border"><a href="https://www.linkedin.com/in/aedan-johnson-6a194a334/">linkedin.com/in/aedan-johnson-6a194a334/</a></div>
-          </div>
-          <div class="field-row-stacked">
-            <label>GitHub</label>
-            <div class="field-border"><a href="https://github.com/Aedan-Johnson">github.com/Aedan-Johnson</a></div>
-          </div>
+      <h3 class="sub-label">Also In Here</h3>
+      <div class="tile-grid tile-grid--mixed">
+        <figure class="tile tile--tall">
+          <img src="images/guitar.jpg" alt="Aedan's guitar" width="900" height="1600" loading="lazy">
+          <figcaption>Guitar</figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="images/f1.jpg" alt="Formula 1" width="1600" height="1067" loading="lazy">
+          <figcaption>Formula 1</figcaption>
+        </figure>
+        <figure class="tile tile--wide">
+          <img src="images/car.jpg" alt="Aedan's Honda Civic" width="1200" height="675" loading="lazy">
+          <figcaption>The Car</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section section--alt" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <h2 class="section-title" id="contact-title">Contact</h2>
+      <p>
+        Best way to reach me is email. If you're hiring, happy to send a
+        resume or walk through anything above.
+      </p>
+      <dl class="contact-list">
+        <div>
+          <dt>Email</dt>
+          <dd><a href="mailto:aedan.johnson@outlook.com">aedan.johnson@outlook.com</a></dd>
         </div>
-      </section>
+        <div>
+          <dt>LinkedIn</dt>
+          <dd><a href="https://www.linkedin.com/in/aedan-johnson-6a194a334/">linkedin.com/in/aedan-johnson-6a194a334/</a></dd>
+        </div>
+        <div>
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/Aedan-Johnson">github.com/Aedan-Johnson</a></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
 
-    </main>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>Aedan Johnson &middot; Cybersecurity &amp; Networking student &middot; MCTI</p>
+    <a href="#top">Back to top</a>
   </div>
+</footer>
 
-  <footer class="site-footer">
-    <p>Aedan Johnson &nbsp;&middot;&nbsp; Cybersecurity &amp; Networking student &nbsp;&middot;&nbsp; MCTI</p>
-  </footer>
-
+<!-- ==========================================================================
+     TERMINAL
+     Bonus way to get around. Everything here is also reachable from the nav.
+     Logic in terminal.js.
+     ========================================================================== -->
+<div class="terminal" id="terminal" role="dialog" aria-modal="false" aria-labelledby="terminal-title" hidden>
+  <div class="terminal-bar">
+    <p class="terminal-title" id="terminal-title">aedan@portfolio: ~</p>
+    <button class="terminal-close" type="button" aria-label="Close terminal">&times;</button>
+  </div>
+  <div class="terminal-out" id="terminal-out" role="log" aria-live="polite"></div>
+  <form class="terminal-form" id="terminal-form" autocomplete="off">
+    <label class="sr-only" for="terminal-input">Terminal command</label>
+    <span class="terminal-prompt" aria-hidden="true">$</span>
+    <input class="terminal-input" id="terminal-input" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send">
+  </form>
 </div>
 
-<script src="boot.js" defer></script>
+<script src="matrix.js" defer></script>
+<script src="terminal.js" defer></script>
 </body>
 </html>

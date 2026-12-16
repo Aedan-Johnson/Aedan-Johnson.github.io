@@ -1,60 +1,64 @@
 # About_Me_Website
 
-My personal site, styled like an old MySpace / SpaceHey profile: one long
-scrolling page with navy and tan module boxes instead of separate tabbed
-pages. No frameworks, no build step, no external CSS library, just plain
-HTML/CSS and a little vanilla JS.
+My personal site, with a Matrix theme: one long scrolling page on a near
+black background, off white text, and #00ff41 green used only as an accent.
+Green code rain runs behind my name in the hero. No frameworks, no build
+step, no external CSS library or fonts, just plain HTML/CSS and a little
+vanilla JS.
 
 ## Files
 
 ```
-index.html   the whole site: about, interests, the garage, experience,
-             certs & skills, contact
-style.css    every bit of the styling, module boxes, layout, the boot
-             screen, and mobile breakpoints
-boot.js      fake Windows 98 startup screen, shown once per browser session
-images/      photos go here, see images/README.txt for exact filenames
+index.html    the whole site: hero, about, awards, projects, experience,
+              certs & skills, interests, the garage, contact
+style.css     all of the styling, including the mobile breakpoints
+matrix.js     the code rain canvas in the hero and the typed tagline
+terminal.js   the optional terminal (whoami, projects, resume, ...)
+resume.pdf    the resume the hero button and the terminal link to
+images/       photos, see images/README.txt for exact filenames
 ```
 
 ## How it's built
 
-Everything lives on `index.html` as stacked `<section class="module">`
-blocks, each with a colored header bar and a body:
+Every section on `index.html` follows the same pattern:
 
 ```html
-<section class="module" id="interests">
-  <h2 class="module-header">Interests</h2>
-  <div class="module-body">
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <div class="container">
+    <h2 class="section-title" id="projects-title">Projects</h2>
     ...
   </div>
 </section>
 ```
 
-Give a module `module--tan` instead of the default navy header for the
-secondary sidebar widgets (The Basics, On This Page). The nav bar at the
-top just links to `#id` anchors on the same page, no separate pages to
-maintain.
+Add `section--alt` to alternate the background. The nav at the top links to
+`#id` anchors on the same page, no separate pages to maintain.
 
-Two grid helpers handle the photo tiles:
+Tile grids for photos:
 
 - `.tile-grid--square` for square album art (Interests > Music)
-- `.tile-grid--poster` for movie-poster shaped images (Interests > Movies)
-- `.tile-grid--mixed` for the mismatched Garage extras (guitar is tall,
-  F1 is wide), add `tile--tall` to a `<figure>` to force the portrait crop
+- `.tile-grid--poster` for poster shaped images (Movies, Games)
+- `.tile-grid--mixed` for the Garage extras, add `tile--tall` to a
+  `<figure>` to make it span both rows
 
-## The boot screen
+## The code rain
 
-A fake Windows 98 startup screen plays once per browser session before the
-profile shows up: `boot.js` plus the `#boot-screen` styles at the bottom of
-`style.css`. Click anywhere, press a key, or wait about a second and a
-half, and it fades into the site.
+`matrix.js` draws the rain on a `<canvas>` inside the hero only. It stays
+dim, fades out as you scroll down, pauses when the hero is off screen or
+the tab is hidden, and is switched off completely for
+`prefers-reduced-motion` (the tagline then shows without typing).
 
-It's a deliberate mismatch: the rest of the site dropped the Windows 98
-look entirely, but the boot screen was too fun to cut. It uses
-`sessionStorage` so it only plays once per browser session (not on every
-scroll or reload), and it respects `prefers-reduced-motion`.
+## The terminal
+
+A bonus way to get around: click Terminal in the header or press the `` ` ``
+key. Commands: `help`, `whoami`, `projects`, `awards`, `resume`,
+`contact`, `goto <section>`, `clear`, `exit`. Escape closes it. Everything
+in it is also reachable from the normal nav.
 
 ## Stuff I still need to fill in
+
+- **Resume PDF.** Save it as `resume.pdf` in the repo root; the hero
+  button and the terminal's `resume` command link there.
 
 - **LinkedIn URL.** Still a placeholder, search `index.html` for
   `your-linkedin-here`.
@@ -68,20 +72,10 @@ scroll or reload), and it respects `prefers-reduced-motion`.
 - **Exact AWS certification name**, so it matches my badge instead of the
   generic placeholder that's there now.
 
-## Adding another module
+## Adding another section
 
-Copy this block anywhere inside `.col-main` or `.col-side`, and add a nav
-link pointing at its `id` if it should show up in the top nav or the
-sidebar's "On This Page" list:
-
-```html
-<section class="module" id="something">
-  <h2 class="module-header">Title</h2>
-  <div class="module-body">
-    <p>Content.</p>
-  </div>
-</section>
-```
+Copy the section pattern above into `<main>`, and add a nav link pointing at
+its `id` if it should show up in the header.
 
 ## Publishing
 
@@ -90,9 +84,11 @@ repo, then Settings, Pages, deploy from the main branch root.
 
 ## Accessibility and performance notes
 
-- No external requests at all: everything, including fonts, is local or a
-  system font (Verdana/Tahoma stack).
-- The boot screen is skippable by click or keypress and steps aside
-  entirely for `prefers-reduced-motion`.
-- Real `<table>` markup for certifications and the Garage specs, real
-  `<label>` elements on the contact fields.
+- No external requests at all: system fonts only, no libraries.
+- Code rain is capped at about 18 frames a second, pauses off screen, and is
+  off for `prefers-reduced-motion`.
+- Images are lazy loaded with real width and height set, so nothing jumps.
+- Real `<table>` markup for certifications and the Garage specs; on phones
+  the certification table turns into stacked cards.
+- Skip link, visible focus outlines, and a screen reader copy of the typed
+  tagline.
