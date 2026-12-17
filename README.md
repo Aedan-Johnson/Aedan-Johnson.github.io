@@ -1,9 +1,9 @@
 # About_Me_Website
 
-My personal site, with a Matrix theme: one long scrolling page on a near
-black background, off white text, and #00ff41 green used only as an accent.
-Green code rain runs behind my name in the hero. No frameworks, no build
-step, no external CSS library or fonts, just plain HTML/CSS and a little
+My personal site, styled like an old green phosphor terminal: green on
+black like `color 0A`, the VT323 pixel font, scanlines and glow, and double
+line boxes with each section's title set into the top border. Faint code rain
+runs behind my name in the top box. No frameworks, no build step, no external CSS library or fonts, just plain HTML/CSS and a little
 vanilla JS.
 
 ## Files
@@ -13,7 +13,10 @@ index.html    the whole site: hero, about, awards, projects, experience,
               certs & skills, interests, the garage, contact
 style.css     all of the styling, including the mobile breakpoints
 matrix.js     the code rain canvas in the hero and the typed tagline
-terminal.js   the optional terminal (whoami, projects, resume, ...)
+terminal.js   the optional terminal (whoami, projects, resume, ...), also
+              powers the prompt in the Contact box
+site.js       the date in the header and the highlighted nav item
+fonts/        VT323, self hosted (SIL Open Font License, see OFL.txt)
 resume.pdf    the resume the hero button and the terminal link to
 images/       photos, see images/README.txt for exact filenames
 ```
@@ -23,15 +26,14 @@ images/       photos, see images/README.txt for exact filenames
 Every section on `index.html` follows the same pattern:
 
 ```html
-<section class="section" id="projects" aria-labelledby="projects-title">
-  <div class="container">
-    <h2 class="section-title" id="projects-title">Projects</h2>
-    ...
-  </div>
+<section class="box" id="projects" aria-labelledby="projects-title">
+  <h2 class="box-title" id="projects-title">Projects</h2>
+  ...
 </section>
 ```
 
-Add `section--alt` to alternate the background. The nav at the top links to
+The `box-title` heading is drawn into the top border of the double line
+box. The nav at the top links to
 `#id` anchors on the same page, no separate pages to maintain.
 
 Tile grids for photos:
@@ -40,6 +42,9 @@ Tile grids for photos:
 - `.tile-grid--poster` for poster shaped images (Movies, Games)
 - `.tile-grid--mixed` for the Garage extras, add `tile--tall` to a
   `<figure>` to make it span both rows
+
+Photos get a green tint so they match the screen. It's one line at the top
+of `style.css`: set `--img-filter: none;` for full color photos.
 
 ## The code rain
 

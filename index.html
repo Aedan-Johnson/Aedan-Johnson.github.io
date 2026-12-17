@@ -5,70 +5,95 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aedan Johnson | Cybersecurity &amp; Networking Student</title>
   <meta name="description" content="Aedan Johnson's profile: cybersecurity and networking student, car and PC guy, metal music fan.">
-  <meta name="theme-color" content="#0a0c0b">
+  <meta name="theme-color" content="#061006">
   <meta name="color-scheme" content="dark">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0c0b'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%2300ff41' text-anchor='middle'%3EAJ%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23061006'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%234dff6a' text-anchor='middle'%3EAJ%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/vt323-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <a class="skip-link" href="#main">Skip to content</a>
 
+<div class="screen">
+
 <!-- ==========================================================================
      SITE HEADER
+     Boxed like an old terminal app: logo block on the left, build info and
+     nav on the right.
      ========================================================================== -->
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="#top" aria-label="Aedan Johnson, back to top">
-      <span class="brand-badge" aria-hidden="true">AJ</span>
-      <span class="brand-name">aedanjohnson</span>
-    </a>
-    <nav class="site-nav" aria-label="Page sections">
-      <a href="#about">About</a>
-      <a href="#awards">Awards</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#interests">Interests</a>
-      <a href="#garage">Garage</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button class="term-toggle" type="button" aria-controls="terminal" aria-expanded="false">
-      <span aria-hidden="true">&gt;_</span> Terminal
-    </button>
+<header class="site-header" id="top">
+  <a class="brand" href="#top" aria-label="Aedan Johnson, back to top">
+    <span class="brand-badge" aria-hidden="true">&gt;_</span>
+    <span class="brand-name">AEDAN.SYS</span>
+  </a>
+  <div class="header-meta">
+    <p class="meta-row"><span>PORTFOLIO // NETWORKING, SECURITY, FIELD LOGS</span></p>
+    <p class="meta-row"><span>BUILD: MCTI-CNS VER 3.0.0</span><span id="build-date"></span></p>
+    <div class="header-bar">
+      <nav class="site-nav" aria-label="Page sections">
+        <a href="#about">About</a>
+        <a href="#awards">Awards</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#interests">Interests</a>
+        <a href="#garage">Garage</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="term-toggle" type="button" aria-controls="terminal" aria-expanded="false">
+        <span aria-hidden="true">&gt;_</span> Terminal
+      </button>
+    </div>
   </div>
 </header>
 
+<main id="main">
+
 <!-- ==========================================================================
      HERO
-     Code rain lives on the canvas (matrix.js). It only runs in this block,
-     fades out as you scroll, and stays off for prefers-reduced-motion.
+     Code rain lives on the canvas (matrix.js). It only runs in this box,
+     stays faint, and is off for prefers-reduced-motion.
      ========================================================================== -->
-<section class="hero" id="top" aria-labelledby="hero-name">
+<section class="box hero" aria-labelledby="hero-name">
+  <p class="box-title" aria-hidden="true">Whoami</p>
   <canvas class="rain" id="rain" aria-hidden="true"></canvas>
-  <div class="container hero-inner">
-    <p class="prompt"><span class="prompt-user">aedan@mcti</span>:<span class="prompt-path">~</span>$ whoami</p>
-    <h1 id="hero-name">Aedan Johnson</h1>
-    <p class="tagline">
-      <span class="sr-only">Cybersecurity &amp; Networking Student</span>
-      <span class="typed" id="typed" aria-hidden="true" data-text="Cybersecurity &amp; Networking Student">Cybersecurity &amp; Networking Student</span><span class="caret" aria-hidden="true"></span>
-    </p>
-    <p class="hero-meta">Computer Networking &amp; Security @ MCTI &middot; Brodheadsville, PA</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-      <a class="btn" href="https://github.com/Aedan-Johnson" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/aedan-johnson-6a194a334/" target="_blank" rel="noopener">LinkedIn</a>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="prompt"><span class="prompt-user">aedan@mcti</span>:<span class="prompt-path">~</span>$ whoami</p>
+      <h1 id="hero-name">Aedan Johnson</h1>
+      <p class="tagline">
+        <span class="sr-only">Cybersecurity &amp; Networking Student</span>
+        <span class="typed" id="typed" aria-hidden="true" data-text="Cybersecurity &amp; Networking Student">Cybersecurity &amp; Networking Student</span><span class="caret" aria-hidden="true"></span>
+      </p>
+      <p class="hero-meta">Computer Networking &amp; Security @ MCTI &middot; Brodheadsville, PA</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        <a class="btn" href="https://github.com/Aedan-Johnson" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/aedan-johnson-6a194a334/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="hero-hint">Tip: press <kbd>`</kbd> or open the Terminal to look around by command.</p>
     </div>
-    <p class="hero-hint">Tip: press <kbd>`</kbd> or open the Terminal to look around by command.</p>
+<pre class="ascii" aria-hidden="true">
+ ___________________________
+|  _______________________  |
+| |  BIOS v3.0   MEM OK   | |
+| |  NET ...... LINK UP   | |
+| |  FW ....... ARMED     | |
+| |  USER ..... AEDAN     | |
+| |  &gt; _                 | |
+| |_______________________| |
+|___________________________|
+     _|_______________|_
+    |___________________|
+</pre>
   </div>
 </section>
 
-<main id="main">
 
   <!-- ABOUT -->
-  <section class="section" id="about" aria-labelledby="about-title">
-    <div class="container">
-      <h2 class="section-title" id="about-title">About Me</h2>
+  <section class="box" id="about" aria-labelledby="about-title">
+      <h2 class="box-title" id="about-title">About Me</h2>
       <div class="about-grid">
         <div class="about-text">
           <!-- To add a portrait: drop images/profile.jpg in and uncomment this.
@@ -100,13 +125,11 @@
           </ul>
         </aside>
       </div>
-    </div>
   </section>
 
   <!-- AWARDS -->
-  <section class="section section--alt" id="awards" aria-labelledby="awards-title">
-    <div class="container">
-      <h2 class="section-title" id="awards-title">Awards</h2>
+  <section class="box" id="awards" aria-labelledby="awards-title">
+      <h2 class="box-title" id="awards-title">Awards</h2>
       <div class="awards">
         <article class="award award--featured">
           <img src="images/cyberpatriot-18.png" alt="CyberPatriot XVIII, National Youth Cyber Defense Competition graphic" width="1123" height="744" loading="lazy">
@@ -127,13 +150,11 @@
           <p>Student of the Quarter, Q1 and Q4, 2024 to 2025</p>
         </article>
       </div>
-    </div>
   </section>
 
   <!-- PROJECTS -->
-  <section class="section" id="projects" aria-labelledby="projects-title">
-    <div class="container">
-      <h2 class="section-title" id="projects-title">Projects</h2>
+  <section class="box" id="projects" aria-labelledby="projects-title">
+      <h2 class="box-title" id="projects-title">Projects</h2>
       <div class="projects">
         <article class="project">
           <h3>PC Building Specialist AI</h3>
@@ -160,13 +181,11 @@
           <a class="project-link" href="https://github.com/Aedan-Johnson/Aedan-Johnson.github.io">View on GitHub</a>
         </article>
       </div>
-    </div>
   </section>
 
   <!-- EXPERIENCE -->
-  <section class="section section--alt" id="experience" aria-labelledby="experience-title">
-    <div class="container">
-      <h2 class="section-title" id="experience-title">Experience</h2>
+  <section class="box" id="experience" aria-labelledby="experience-title">
+      <h2 class="box-title" id="experience-title">Experience</h2>
 
       <h3 class="sub-label">Currently Working</h3>
       <div class="timeline">
@@ -241,13 +260,11 @@
           <p class="job-meta">Brodheadsville, PA &middot; General Academics &middot; August 2023 to present</p>
         </div>
       </div>
-    </div>
   </section>
 
   <!-- SKILLS -->
-  <section class="section" id="skills" aria-labelledby="skills-title">
-    <div class="container">
-      <h2 class="section-title" id="skills-title">Certifications &amp; Skills</h2>
+  <section class="box" id="skills" aria-labelledby="skills-title">
+      <h2 class="box-title" id="skills-title">Certifications &amp; Skills</h2>
 
       <h3 class="sub-label">Certifications</h3>
       <div class="table-wrap">
@@ -274,13 +291,11 @@
         <li>Python, pandas, scikit-learn</li>
         <li>Git and GitHub, WordPress, Beaver Builder</li>
       </ul>
-    </div>
   </section>
 
   <!-- INTERESTS -->
-  <section class="section section--alt" id="interests" aria-labelledby="interests-title">
-    <div class="container">
-      <h2 class="section-title" id="interests-title">Interests</h2>
+  <section class="box" id="interests" aria-labelledby="interests-title">
+      <h2 class="box-title" id="interests-title">Interests</h2>
 
       <h3 class="sub-label">General</h3>
       <p>
@@ -367,13 +382,11 @@
         <li><strong>Paul Walker</strong>, my hero and for the Fast &amp; Furious franchise and for my love in cars</li>
         <li><strong>Steve Jobs</strong>, for what he did with Apple and tech in general</li>
       </ul>
-    </div>
   </section>
 
   <!-- GARAGE -->
-  <section class="section" id="garage" aria-labelledby="garage-title">
-    <div class="container">
-      <h2 class="section-title" id="garage-title">The Garage</h2>
+  <section class="box" id="garage" aria-labelledby="garage-title">
+      <h2 class="box-title" id="garage-title">The Garage</h2>
       <p>
         Between the homelab and actual cars, "the garage" covers a lot of
         ground. Here's the build I spend the most time tinkering with.
@@ -410,13 +423,11 @@
           <figcaption>The Car</figcaption>
         </figure>
       </div>
-    </div>
   </section>
 
   <!-- CONTACT -->
-  <section class="section section--alt" id="contact" aria-labelledby="contact-title">
-    <div class="container">
-      <h2 class="section-title" id="contact-title">Contact</h2>
+  <section class="box" id="contact" aria-labelledby="contact-title">
+      <h2 class="box-title" id="contact-title">Contact</h2>
       <p>
         Best way to reach me is email. If you're hiring, happy to send a
         resume or walk through anything above.
@@ -435,17 +446,25 @@
           <dd><a href="https://github.com/Aedan-Johnson">github.com/Aedan-Johnson</a></dd>
         </div>
       </dl>
-    </div>
+      <div class="inline-term" id="contact-term">
+        <div class="inline-out" id="contact-out" role="log" aria-live="polite">
+          <p>Type <span class="hl">help</span> for commands. Email is the best way to reach me.</p>
+        </div>
+        <form class="inline-form" id="contact-form" autocomplete="off">
+          <label class="inline-prompt" for="contact-input">guest@aedan:~$</label>
+          <input class="inline-input" id="contact-input" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send">
+        </form>
+      </div>
   </section>
 
 </main>
 
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <p>Aedan Johnson &middot; Cybersecurity &amp; Networking student &middot; MCTI</p>
-    <a href="#top">Back to top</a>
-  </div>
+  <p>AEDAN.SYS &middot; Cybersecurity &amp; Networking student &middot; MCTI</p>
+  <a href="#top">Back to top</a>
 </footer>
+
+</div><!-- /.screen -->
 
 <!-- ==========================================================================
      TERMINAL
@@ -467,5 +486,6 @@
 
 <script src="matrix.js" defer></script>
 <script src="terminal.js" defer></script>
+<script src="site.js" defer></script>
 </body>
 </html>

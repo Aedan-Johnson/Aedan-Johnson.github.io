@@ -1,5 +1,5 @@
 /* matrix.js
-   Green code rain behind the hero, plus the typed tagline.
+   Faint green code rain inside the hero box, plus the typed tagline.
    - Only draws inside the hero, stays dim, and fades out as you scroll.
    - Pauses when the hero is off screen or the tab is hidden.
    - Does nothing at all for prefers-reduced-motion (tagline shows in full). */
@@ -28,9 +28,9 @@
   if (!ctx) return;
 
   var GLYPHS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン0123456789ABCDEF<>/$#'.split('');
-  var BASE_OPACITY = 0.42;
-  var FRAME_MS = 55;
-  var w = 0, h = 0, size = 16, cols = 0, drops = [];
+  var BASE_OPACITY = 0.22;
+  var FRAME_MS = 80;
+  var w = 0, h = 0, size = 14, cols = 0, drops = [];
   var raf = 0, last = 0, onScreen = true, fade = 1;
 
   function resize() {
@@ -40,7 +40,7 @@
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    size = w < 600 ? 14 : 16;
+    size = w < 600 ? 13 : 15;
     cols = Math.ceil(w / size);
     var rows = Math.ceil(h / size);
     drops = [];
@@ -48,21 +48,23 @@
       // Spread the starting points so the rain is already falling on load.
       drops[c] = Math.floor(Math.random() * rows * 1.4) - Math.floor(rows * 0.4);
     }
-    ctx.fillStyle = '#0a0c0b';
-    ctx.fillRect(0, 0, w, h);
+    ctx.clearRect(0, 0, w, h);
   }
 
   function frame(t) {
     raf = requestAnimationFrame(frame);
     if (t - last < FRAME_MS) return;
     last = t;
-    ctx.fillStyle = 'rgba(10, 12, 11, 0.09)';
+    // Fade old glyphs toward transparent so the box background shows through.
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.12)';
     ctx.fillRect(0, 0, w, h);
-    ctx.font = size + 'px ui-monospace, Menlo, Consolas, monospace';
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.font = size + 'px VT323, "Courier New", monospace';
     for (var c = 0; c < cols; c++) {
       var y = drops[c] * size;
       if (y > 0) {
-        ctx.fillStyle = Math.random() > 0.96 ? '#c8ffd6' : '#00ff41';
+        ctx.fillStyle = Math.random() > 0.96 ? '#b6ffbf' : '#4dff6a';
         ctx.fillText(GLYPHS[(Math.random() * GLYPHS.length) | 0], c * size, y);
       }
       if (y > h && Math.random() > 0.975) drops[c] = 0;
