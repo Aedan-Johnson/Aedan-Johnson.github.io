@@ -43,8 +43,9 @@ Tile grids for photos:
 - `.tile-grid--mixed` for the Garage extras, add `tile--tall` to a
   `<figure>` to make it span both rows
 
-Photos get a green tint so they match the screen. It's one line at the top
-of `style.css`: set `--img-filter: none;` for full color photos.
+Photos show in full color. A green tint that matches the screen is one line
+at the top of `style.css`: swap `--img-filter` for the filter in the comment
+above it.
 
 ## The code rain
 

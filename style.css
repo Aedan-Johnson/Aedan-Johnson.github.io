@@ -28,9 +28,10 @@
   --font: "VT323", "Courier New", Courier, monospace;
 
   /* IMAGE COLOR: every photo on the page uses this one filter.
-     Green tint (default) keeps them on theme. For full color photos,
-     change this line to:   --img-filter: none;                        */
-  --img-filter: grayscale(1) sepia(1) hue-rotate(70deg) saturate(3) brightness(0.85) contrast(1.2);
+     Full color right now. For green tinted photos that match the screen,
+     change this line to:
+     --img-filter: grayscale(1) sepia(1) hue-rotate(70deg) saturate(3) brightness(0.85) contrast(1.2); */
+  --img-filter: none;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
